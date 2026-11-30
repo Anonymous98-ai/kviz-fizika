@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kviz sila i gibanje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and encouraging
+   IDEA a physics exercise sheet on graph paper, corrected in pen
+   PICTURE question cards with drawn situations and force arrows; live force and graph explorers
+   COLOUR graph-paper white, deep ink blue, red/blue force arrows, violet resultant, green and red marks
+   TYPE Lexend + Source Sans 3
+   LAYOUT one centred column; explorers put drawing and explanation side by side, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f7f9fc,#101624);--grid:light-dark(#e3eaf5,#1a2336);--card:light-dark(#ffffff,#172033);--ink:light-dark(#14213d,#e7ecf6);--soft:light-dark(#55627a,#a5b0c6);--line:light-dark(#d5dceb,#2c3850);--pri:light-dark(#2347c5,#7d9bff);--pri2:light-dark(#e8edff,#22305a);--c1:light-dark(#d43a3a,#ff7b7b);--c2:light-dark(#1f6fc9,#6fb3ff);--cr:light-dark(#7b2fbe,#c69bff);--mut:light-dark(#8a94a8,#6d7890);--ok:light-dark(#18864b,#4fd18c);--okb:light-dark(#e5f6ec,#143524);--no:light-dark(#c9302c,#ff7a74);--nob:light-dark(#fdeceb,#3b1a1c);--box:light-dark(#f2d9ad,#5b4630);--boxe:light-dark(#a7773a,#c79a5f);--earth:light-dark(#9fd3a8,#2d5a3a);--hl:light-dark(#fff1c2,#4a3d12)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+sub{font-size:.72em;line-height:0}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,44px) 16px 60px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin-bottom:20px}
+.top h1{font-size:clamp(28px,5vw,40px)}
+.top p{margin:4px 0 0;color:var(--soft)}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs button{all:unset;cursor:pointer;padding:9px 14px;border-radius:9px;font-family:Lexend,sans-serif;font-weight:600;font-size:15px;color:var(--soft)}
+.tabs button.on{background:var(--pri);color:light-dark(#fff,#0d1530)}
+.tabs button:focus-visible{outline:3px solid var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px);box-shadow:0 2px 0 var(--line);margin-bottom:18px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:18px 0}
+.set{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
+.set:hover,.set:focus-visible{border-color:var(--pri);transform:translateY(-2px)}
+.set b{font-family:Lexend,sans-serif;font-size:22px;color:var(--pri)}
+.set span{color:var(--soft);font-size:15px}
+.set svg{height:70px;width:100%}
+.chk{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:16px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--pri)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 16px}
+.bar i{display:block;height:100%;background:var(--pri);transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--soft)}
+.meta b{color:var(--ink)}
+.tag{display:inline-block;background:var(--pri2);color:var(--pri);font-weight:700;font-size:14px;border-radius:99px;padding:3px 12px;margin-bottom:10px}
+.q{font-size:clamp(19px,2.6vw,22px);font-weight:600;margin:0 0 14px;line-height:1.4}
+.hint{color:var(--soft);font-size:15px;margin:-6px 0 14px}
+.qimg{margin:0 0 16px;background:var(--bg);border-radius:12px;padding:8px;display:flex;justify-content:center}
+.qimg svg{max-width:420px;width:100%;height:auto}
+.opts{display:grid;gap:10px}
+.opts.img{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:17px}
+.opt:hover{border-color:var(--pri)}
+.opt:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.opt .l{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pri2);color:var(--pri);font-weight:700;font-family:Lexend,sans-serif;font-size:14px}
+.opt.multi .l{border-radius:7px}
+.opt.multi.sel .l{background:var(--pri);color:light-dark(#fff,#0d1530)}
+.opts.img .opt{flex-direction:column;align-items:stretch;padding:8px}
+.opts.img .opt .l{align-self:flex-start}
+.opt svg{width:100%;height:auto;display:block}
+.opt.sel{border-color:var(--pri);background:var(--pri2)}
+.opt.good{border-color:var(--ok);background:var(--okb)}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.opt.bad{border-color:var(--no);background:var(--nob)}
+.opt[disabled]{cursor:default}
+.tf{grid-template-columns:1fr 1fr}
+.tf .opt{justify-content:center;font-weight:700;font-size:18px}
+.num{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num input{font:inherit;font-size:20px;width:180px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.num input:focus{outline:none;border-color:var(--pri)}
+.num .u{font-weight:700;font-size:19px;white-space:nowrap}
+.num input.good{border-color:var(--ok);background:var(--okb)}
+.num input.bad{border-color:var(--no);background:var(--nob)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.mrow .lf{font-weight:600;display:flex;align-items:center;gap:10px}
+.mrow .lf svg{width:96px;flex:none}
+.slot{min-height:50px;border:2px dashed var(--line);border-radius:12px;padding:5px;display:flex;align-items:center;transition:border-color .15s,background .15s}
+.slot:empty::before{content:"povuci odgovor ovdje";color:var(--mut);font-size:14px;padding-left:8px}
+.slot.over,.slot.ready{border-color:var(--pri);background:var(--pri2)}
+.slot.good{border-style:solid;border-color:var(--ok);background:var(--okb)}
+.slot.bad{border-style:solid;border-color:var(--no);background:var(--nob)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:12px;border-radius:12px;background:var(--bg);min-height:60px}
+.pool:empty::before{content:"Svi odgovori su raspoređeni.";color:var(--mut);font-size:14px;align-self:center}
+.chip{all:unset;box-sizing:border-box;cursor:grab;touch-action:none;user-select:none;background:var(--card);border:2px solid var(--c2);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:16px;font-weight:600;box-shadow:0 2px 0 var(--line);max-width:100%}
+.chip.pick{border-color:var(--pri);background:var(--pri2);outline:3px solid var(--pri)}
+.chip.ghost{position:fixed;z-index:50;pointer-events:none;cursor:grabbing;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.chip.dim{opacity:.3}
+.chip:focus-visible{outline:3px solid var(--pri)}
+.slot .chip{width:100%;border-radius:10px}
+.corr{font-size:14px;color:var(--ok);margin-top:2px;font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tool{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);font-weight:700;font-family:Lexend,sans-serif;font-size:15px}
+.tool.t1{color:var(--c1)}.tool.t2{color:var(--c2)}
+.tool.on.t1{border-color:var(--c1);background:color-mix(in srgb,var(--c1) 14%,transparent)}
+.tool.on.t2{border-color:var(--c2);background:color-mix(in srgb,var(--c2) 14%,transparent)}
+.tool:focus-visible{outline:3px solid var(--pri)}
+.dsv{width:100%;max-width:440px;display:block;margin:0 auto;touch-action:none;background:var(--bg);border-radius:12px;cursor:crosshair}
+.fb{margin-top:18px;border-radius:12px;padding:14px 16px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okb);border:1px solid var(--ok)}
+.fb.no{background:var(--nob);border:1px solid var(--no)}
+.fb h3{font-size:18px;margin-bottom:4px}
+.fb.ok h3{color:var(--ok)}
+.fb.no h3{color:var(--no)}
+.fb p{margin:4px 0 0}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;justify-content:flex-end}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;padding:11px 22px;border-radius:12px;font-family:Lexend,sans-serif;font-weight:600;font-size:16px;background:var(--pri);color:light-dark(#fff,#0d1530);text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
+.btn.sec{background:var(--pri2);color:var(--pri)}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.big{font-size:clamp(54px,12vw,88px);font-family:Lexend,sans-serif;font-weight:700;color:var(--pri);line-height:1}
+.big small{font-size:.4em;color:var(--soft)}
+.res{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.res p{margin:0;font-size:18px}
+.rev{margin-top:22px}
+.rev h3{font-size:19px;margin-bottom:8px}
+.ri{border-top:1px solid var(--line);padding:10px 0}
+.ri b{color:var(--ok)}
+.ri .n{color:var(--soft);font-size:14px}
+svg text{font-family:"Source Sans 3",sans-serif;font-weight:700;font-size:17px;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.qimg svg text,.dsv text,.xp svg text{stroke:var(--bg)}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+.xp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.xp svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;touch-action:none;cursor:pointer}
+.info{background:var(--bg);border-radius:12px;padding:14px 16px;font-size:16px}
+.info h3{font-size:18px;margin-bottom:6px;color:var(--pri)}
+.info p{margin:6px 0 0}
+.info .eq{font-family:Lexend,sans-serif;font-weight:600;font-size:17px;margin-top:8px}
+.vals{display:grid;grid-template-columns:auto auto;gap:2px 14px;margin-top:8px;font-size:16px}
+.vals span:nth-child(even){text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sl{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.sl input{flex:1;min-width:140px;accent-color:var(--pri);height:28px}
+.sl b{white-space:nowrap}
+.card>h2{font-size:24px;margin-bottom:6px}
+.card>.lead{color:var(--soft);margin:0 0 14px}
+@media(max-width:640px){.xp{grid-template-columns:1fr}.opts.img{gap:8px}.mrow{grid-template-columns:1fr;gap:6px}.act .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div><h1>Sila i gibanje</h1><p>Kviz i interaktivni prikazi za 1. razred gimnazije</p></div>
+  <nav class="tabs"><button id="tq" class="on">Kviz</button><button id="tx">Interaktivni prikazi</button></nav></div>
+  <main id="app"></main>
+</div>
+<script>
+{
+// ---------- pomoćno ----------
+const sb=s=>String(s).replace(/([A-Za-zα])_([A-Za-z0-9]+)/g,'$1<sub>$2</sub>');
+const sl=s=>s?String(s).replace(/_([A-Za-z0-9]+)(.*)$/,'<tspan font-size="72%" dy="5">$1</tspan><tspan dy="-5">$2</tspan>'):'';
+const fm=(n,d=1)=>String(Math.round(n*10**d)/10**d).replace('.',',');
+const rnd=n=>Math.floor(Math.random()*n);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const S=(inner,vb)=>`<svg viewBox="${vb||'0 0 220 160'}" role="img" aria-hidden="true">${inner}</svg>`;
+const A=(x1,y1,x2,y2,c,lab,lx,ly,dash)=>{const a=Math.atan2(y2-y1,x2-x1),h=12,w=6.5,bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a);
+ const p=`${x2},${y2} ${bx+w*Math.sin(a)},${by-w*Math.cos(a)} ${bx-w*Math.sin(a)},${by+w*Math.cos(a)}`;
+ return `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" style="stroke:var(--${c})" stroke-width="3.2" stroke-linecap="round" ${dash?'stroke-dasharray="6 5"':''}/><polygon points="${p}" style="fill:var(--${c})"/>`+(lab?`<text x="${lx}" y="${ly}" text-anchor="middle" style="fill:var(--${c})">${sl(lab)}</text>`:'');};
+const D=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--mut)" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+const T=(x,y,t,c,anc,sz)=>`<text x="${x}" y="${y}" text-anchor="${anc||'middle'}" ${sz?`style="fill:var(--${c||'ink'});font-size:${sz}px"`:`style="fill:var(--${c||'ink'})"`}>${sl(t)}</text>`;
+const box=(cx,cy,lab,w=64,h=46)=>`<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="4" style="fill:var(--box);stroke:var(--boxe)" stroke-width="2"/>`+(lab?T(cx,cy+6,lab,'ink','middle',15):'');
+// sile na kutiju: [smjer,duljina,boja,oznaka,pomak]
+const fbox=(cx,cy,fs,lab)=>box(cx,cy,lab)+fs.map(([d,l,c,t,o=0])=>{
+ if(d=='R')return A(cx+32,cy+o,cx+32+l,cy+o,c,t,cx+32+l/2,o>0?cy+o+20:cy+o-9);
+ if(d=='L')return A(cx-32,cy+o,cx-32-l,cy+o,c,t,cx-32-l/2,o>0?cy+o+20:cy+o-9);
+ if(d=='U')return A(cx+o,cy-23,cx+o,cy-23-l,c,t,cx+o+(o<0?-30:30),cy-23-l/2+5);
+ return A(cx+o,cy+23,cx+o,cy+23+l,c,t,cx+o+(o<0?-30:30),cy+23+l/2+5)}).join('');
+const car=(x,y,lab)=>`<path d="M${x} ${y+30} L${x} ${y+12} Q${x+4} ${y+6} ${x+14} ${y+6} L${x+38} ${y+6} L${x+54} ${y-12} L${x+96} ${y-12} L${x+114} ${y+6} L${x+132} ${y+10} Q${x+140} ${y+12} ${x+140} ${y+22} L${x+140} ${y+30} Z" style="fill:var(--c2)" opacity=".85"/><path d="M${x+58} ${y-6} L${x+92} ${y-6} L${x+104} ${y+6} L${x+48} ${y+6} Z" style="fill:var(--card)"/><circle cx="${x+30}" cy="${y+32}" r="11" style="fill:var(--ink)"/><circle cx="${x+110}" cy="${y+32}" r="11" style="fill:var(--ink)"/><line x1="${x-20}" y1="${y+43}" x2="${x+170}" y2="${y+43}" style="stroke:var(--mut)" stroke-width="2"/>`+(lab?T(x+70,y+24,lab,'card','middle',14):'');
+const earth=`<path d="M0 250 Q160 200 320 250 L320 260 L0 260 Z" style="fill:var(--earth)"/>`;
+// grafovi
+const G=(k,xl,yl,p)=>{let d='';
+ if(k=='hyp'){const pt=[];for(let X=40;X<=186;X+=4)pt.push(X+','+Math.max(8,130-p/(X-20)).toFixed(1));d='M'+pt.join(' L')}
+ if(k=='lin')d=`M30 130 L182 ${p}`;
+ if(k=='lin2')d=`M30 ${p} L182 22`;
+ if(k=='flat')d=`M30 ${p} L186 ${p}`;
+ if(k=='fall')d=`M34 ${p} L182 126`;
+ if(k=='para'){const pt=[];for(let t=0;t<=1.001;t+=.05)pt.push((30+152*t).toFixed(1)+','+(130-p*t*t).toFixed(1));d='M'+pt.join(' L')}
+ return S(`<line x1="30" y1="130" x2="192" y2="130" style="stroke:var(--ink)" stroke-width="2"/><line x1="30" y1="130" x2="30" y2="8" style="stroke:var(--ink)" stroke-width="2"/><path d="${d}" fill="none" style="stroke:var(--cr)" stroke-width="3.5" stroke-linecap="round"/>${T(186,148,xl)}${T(16,16,yl)}`,'0 0 200 152');};
+const pick=(arr)=>arr[rnd(arr.length)];
+// više točnih: 1 do 3 točna crteža
+const multi=(good,bads)=>{const n=1+rnd(3),it=[];for(let i=0;i<n;i++)it.push({svg:good(),ok:true});const b=sh(bads);for(let i=0;i<4-n;i++)it.push({svg:b[i%b.length](),ok:false});return sh(it)};
+// rezultanta okomitih sila
+const perp=kind=>{const ox=40,oy=138,h=(2+rnd(3))*22,w=(2+rnd(4))*25,tx=ox+w,ty=oy-h;
+ const f=A(ox,oy,ox,ty,'c1','F_1',20,oy-h/2+5)+A(ox,oy,tx,oy,'c2','F_2',ox+w/2,oy+19),dd=D(ox,ty,tx,ty)+D(tx,ty,tx,oy);
+ const r={ok:dd+A(ox,oy,tx,ty,'cr'),rev:dd+A(tx,ty,ox,oy,'cr'),tips:A(ox,ty,tx,oy,'cr'),side:A(ox,ty,tx,ty,'cr')}[kind];
+ const lx=kind=='side'?ox+w/2:ox+w/2+(kind=='tips'?14:-14),ly=kind=='side'?ty-9:oy-h/2-6;
+ return S(f+r+T(lx,ly,'F_R','cr'))};
+// rezultanta po pravilu paralelograma
+const para=kind=>{const ox=22,oy=138,a=pick([15,25,35]),b=pick([55,70,85]),w=pick([90,105,120]),p1=[ox+a,oy-b],p2=[ox+w,oy],fv=[ox+a+w,oy-b];
+ const f=A(ox,oy,p1[0],p1[1],'c1','F_1',p1[0]-16,p1[1]+12)+A(ox,oy,p2[0],p2[1],'c2','F_2',ox+w/2,oy+19)+D(p1[0],p1[1],fv[0],fv[1])+D(p2[0],p2[1],fv[0],fv[1]);
+ const r={ok:A(ox,oy,fv[0],fv[1],'cr'),rev:A(fv[0],fv[1],ox,oy,'cr'),tips:A(p1[0],p1[1],p2[0],p2[1],'cr'),side:A(p1[0],p1[1],fv[0],fv[1],'cr')}[kind];
+ const m=kind=='tips'?[(p1[0]+p2[0])/2+14,(p1[1]+p2[1])/2+4]:kind=='side'?[(p1[0]+fv[0])/2,p1[1]-9]:[(ox+fv[0])/2-4,(oy+fv[1])/2-10];
+ return S(f+r+T(m[0],m[1],'F_R','cr'))};
+// male slike za povezivanje
+const mini={same:S(A(10,30,60,30,'c1')+A(60,30,105,30,'c2'),'0 0 120 50'),opp:S(A(60,25,110,25,'c1')+A(60,25,18,25,'c2'),'0 0 120 50'),perp:S(A(15,45,15,5,'c1')+A(15,45,95,45,'c2'),'0 0 120 50'),ang:S(A(10,45,40,8,'c1')+A(10,45,100,45,'c2'),'0 0 120 50')};
+
+// ---------- pitanja ----------
+const Q=[
+// ===== SET 1 =====
+{t:'tf',q:'Masa je vektorska veličina.',a:false,e:'Masa ima samo iznos i mjernu jedinicu, pa je skalar.'},
+{t:'tf',q:'Sila je vektorska veličina.',a:true,e:'Sila ima iznos, smjer, orijentaciju i jedinicu, pa je vektor.'},
+{t:'mc',q:'Koja je od navedenih veličina skalarna?',o:['vrijeme','brzina','sila','akceleracija'],a:0,e:'Vrijeme ima samo iznos i jedinicu. Brzina, sila i akceleracija imaju i smjer.'},
+{t:'mc',q:'Vektorsku veličinu potpuno opisujemo:',o:['iznosom, smjerom, orijentacijom i mjernom jedinicom','samo iznosom i mjernom jedinicom','iznosom i smjerom','smjerom i orijentacijom'],a:0,e:'Smjer je pravac djelovanja, orijentacija kamo na tom pravcu pokazuje, a uz to trebaju iznos i jedinica.'},
+{t:'mc',k:'unit',q:'Mjerna jedinica za silu je:',o:['N (njutn)','kg','m/s²','J (džul)'],a:0,e:'Sila se mjeri u njutnima (N).'},
+{t:'mc',k:'unit',q:'Jedan njutn (1 N) jednak je:',o:['kg·m/s²','kg·m/s','kg/s²','g·m/s²'],a:0,e:'Iz F = m · a slijedi jedinica kg · m/s².'},
+{t:'mc',k:'unit',q:'Mjerna jedinica za akceleraciju je:',o:['m/s²','m/s','N/m','m²/s'],a:0,e:'Akceleracija je promjena brzine (m/s) u svakoj sekundi, pa je jedinica m/s².'},
+{t:'num',k:'conv',q:'Pretvori 72 km/h u m/s.',a:20,u:'m/s',e:'km/h podijeliš s 3,6: 72 : 3,6 = 20 m/s.'},
+{t:'num',k:'conv',q:'Pretvori 15 m/s u km/h.',a:54,u:'km/h',e:'m/s pomnožiš s 3,6: 15 · 3,6 = 54 km/h.'},
+{t:'num',k:'conv',q:'Pretvori 250 g u kilograme.',a:.25,u:'kg',e:'1 kg = 1000 g, pa je 250 g = 0,25 kg.'},
+{t:'num',k:'conv',q:'Pretvori 1,6 t u kilograme.',a:1600,u:'kg',e:'1 t = 1000 kg, pa je 1,6 t = 1600 kg.'},
+{t:'mc',k:'conv',q:'Brzina 36 km/h jednaka je:',o:['10 m/s','36 m/s','3,6 m/s','129,6 m/s'],a:0,e:'36 : 3,6 = 10 m/s.'},
+{t:'tf',q:'Duljina strelice kojom crtamo silu prikazuje iznos te sile.',a:true,e:'U odabranom mjerilu dulja strelica znači veću silu.',img:()=>S(A(30,40,120,40,'c1','6 N',75,30)+A(30,90,75,90,'c2','3 N',52,80),'0 0 220 110')},
+{t:'mc',q:'Sile F_1 = 3 N i F_2 = 5 N djeluju na istom pravcu i iste su orijentacije. Kolika je rezultanta?',o:['8 N','2 N','15 N','5,8 N'],a:0,e:'Sile iste orijentacije zbrajamo: F_R = 3 N + 5 N = 8 N.',img:()=>S(fbox(70,65,[['R',54,'c1','F_1 = 3 N',-10],['R',90,'c2','F_2 = 5 N',10]]),'0 0 320 125')},
+{t:'mc',q:'Na tijelo djeluju F_1 = 3 N udesno i F_2 = 5 N ulijevo. Rezultanta je:',o:['2 N ulijevo','2 N udesno','8 N ulijevo','0 N'],a:0,e:'Suprotne sile oduzimamo (5 N − 3 N = 2 N), a rezultanta je orijentirana prema većoj sili, ulijevo.',img:()=>S(fbox(170,60,[['R',54,'c1','F_1 = 3 N'],['L',90,'c2','F_2 = 5 N']]),'0 0 320 110')},
+{t:'mc',k:'formula',q:'Rezultantu F_R dviju međusobno okomitih sila računamo formulom:',o:['F_R = √(F_1² + F_2²)','F_R = F_1 + F_2','F_R = F_1 − F_2','F_R = F_1 · F_2'],a:0,e:'Okomite sile i rezultanta čine pravokutni trokut u kojem je F_R hipotenuza, pa vrijedi Pitagorin poučak.',img:()=>S(D(45,40,195,40)+D(195,40,195,135)+A(45,135,45,40,'c1','F_1',25,92)+A(45,135,195,135,'c2','F_2',120,154)+A(45,135,195,40,'cr','F_R',112,76),'0 0 240 165')},
+{t:'num',q:'Dvije okomite sile iznose F_1 = 6 N i F_2 = 8 N. Kolika je rezultanta F_R?',a:10,u:'N',e:'F_R = √(6² + 8²) = √100 = 10 N.',img:()=>S(D(60,40,204,40)+D(204,40,204,148)+A(60,148,60,40,'c1','F_1 = 6 N',30,30)+A(60,148,204,148,'c2','F_2 = 8 N',132,168)+`<line x1="60" y1="148" x2="204" y2="40" style="stroke:var(--cr)" stroke-width="2.5" stroke-dasharray="6 5"/>`+T(122,84,'F_R = ?','cr'),'0 0 280 178')},
+{t:'multi',k:'img',q:'Na kojim je crtežima ispravno nacrtana rezultanta F_R dviju okomitih sila?',gen:()=>multi(()=>perp('ok'),[()=>perp('rev'),()=>perp('tips'),()=>perp('side')]),at:'crteži na kojima F_R ide od zajedničke početne točke do suprotnog vrha pravokutnika',e:'Rezultanta je dijagonala koja počinje u zajedničkom hvatištu sila. Strelica koja spaja vrhove sila prikazuje razliku sila, a ne zbroj.'},
+{t:'multi',k:'img',q:'Sile zbrajamo pravilom paralelograma. Na kojim je crtežima rezultanta F_R ispravno nacrtana?',gen:()=>multi(()=>para('ok'),[()=>para('rev'),()=>para('tips'),()=>para('side')]),at:'crteži na kojima F_R ide od zajedničkog hvatišta do suprotnog vrha paralelograma',e:'Kod pravila paralelograma rezultanta je dijagonala iz zajedničkog hvatišta obiju sila do suprotnog vrha.'},
+{t:'draw',q:'Rastavi silu F na komponente F_1 i F_2 duž zadanih pravaca.',F:[4,3],u:[1,0],v:[0,1],a:4,b:3,o:[60,240],at:'F_1: 4 kvadratića vodoravno od hvatišta, F_2: 3 kvadratića prema gore od hvatišta',e:'Kroz vrh sile F povučemo usporednice sa zadanim pravcima. Komponente počinju u hvatištu i završavaju tamo gdje te usporednice sijeku pravce.'},
+{t:'mc',q:'Kod pravila paralelograma rezultanta F_R je:',o:['dijagonala iz zajedničke početne točke sila','dijagonala koja spaja vrhove sila','dulja stranica paralelograma','zbroj svih stranica paralelograma'],a:0,e:'Rezultanta polazi iz zajedničkog hvatišta i ide do suprotnog vrha paralelograma.',img:()=>S(A(40,130,100,40,'c1','F_1',58,78)+A(40,130,190,130,'c2','F_2',115,150)+D(100,40,250,40)+D(190,130,250,40),'0 0 280 160')},
+{t:'tf',q:'Rezultanta dviju sila uvijek je veća od svake pojedine sile.',a:false,e:'Ne mora biti: sile 5 N i 3 N suprotne orijentacije daju rezultantu od samo 2 N.'},
+{t:'mc',q:'Sile F_1 = 5 N i F_2 = 3 N djeluju iz iste točke, a kut između njih možemo mijenjati. Koliko može iznositi rezultanta?',o:['6 N','1 N','9 N','10 N'],a:0,e:'Rezultanta je uvijek između razlike i zbroja sila: od 2 N do 8 N. Od ponuđenih jedino 6 N.',img:()=>S(A(50,120,160,120,'c2','F_1 = 5 N',105,142)+A(50,120,83,63,'c1','F_2 = 3 N',40,60)+`<path d="M80 120 A30 30 0 0 0 65 94" fill="none" style="stroke:var(--mut)" stroke-width="2"/>`+T(170,80,'kut se mijenja','mut','start',14),'0 0 290 155')},
+{t:'num',q:'Rezultanta dviju okomitih sila je F_R = 13 N, a sila F_1 = 5 N. Kolika je sila F_2?',a:12,u:'N',e:'F_2 = √(F_R² − F_1²) = √(169 − 25) = √144 = 12 N.',img:()=>S(D(50,85,180,85)+D(180,85,180,140)+A(50,140,50,85,'c1','F_1 = 5 N',50,75)+A(50,140,180,140,'c2','F_2 = ?',115,160)+A(50,140,180,85,'cr','F_R = 13 N',150,108),'0 0 260 170')},
+{t:'match',q:'Poveži fizičku veličinu s njezinom mjernom jedinicom.',p:[['masa','kg'],['sila','N'],['akceleracija','m/s²'],['brzina','m/s'],['vrijeme','s']],e:'Ovo su osnovne jedinice SI sustava koje se koriste u dinamici.'},
+{t:'match',q:'Poveži položaj sila s načinom računanja rezultante.',p:[['isti pravac, ista orijentacija','F_R = F_1 + F_2'],['isti pravac, suprotna orijentacija','F_R = F_2 − F_1'],['sile su okomite','F_R = √(F_1² + F_2²)'],['sile su pod bilo kojim kutom','pravilo paralelograma']],m:[mini.same,mini.opp,mini.perp,mini.ang],e:'Način zbrajanja ovisi o tome kako su sile položene jedna prema drugoj.'},
+{t:'mc',q:'Na tijelo djeluju 7 N ulijevo, 3 N udesno, 4 N prema gore i 1 N prema dolje. Kolika je rezultanta F_R?',o:['5 N','15 N','7 N','3 N'],a:0,e:'Vodoravno 7 N − 3 N = 4 N ulijevo, okomito 4 N − 1 N = 3 N gore, F_R = √(4² + 3²) = 5 N.',img:()=>S(fbox(170,100,[['L',84,'c1','7 N'],['R',36,'c1','3 N'],['U',48,'c2','4 N'],['D',14,'c2','1 N']]),'0 0 320 175')},
+{t:'draw',q:'Rastavi silu F na komponente F_1 i F_2 duž zadanih pravaca.',F:[5,2],u:[1,0],v:[1,1],a:3,b:2,o:[45,235],at:'F_1: 3 kvadratića vodoravno od hvatišta, F_2: 2 kvadratića koso (dijagonalno) od hvatišta',e:'Kroz vrh sile F povučemo usporednicu s kosim pravcem: ona siječe vodoravni pravac 3 kvadratića od hvatišta. Usporednica s vodoravnim pravcem siječe kosi pravac na 2 dijagonale kvadratića.'},
+{t:'draw',q:'Rastavi silu F na komponente F_1 i F_2 duž zadanih pravaca.',F:[-2,5],u:[0,1],v:[-1,1],a:3,b:2,o:[250,265],at:'F_1: 3 kvadratića prema gore od hvatišta, F_2: 2 kvadratića koso gore-lijevo od hvatišta',e:'Paralelogram s dijagonalom F ima stranice na zadanim pravcima: F_1 ide 3 kvadratića gore, F_2 dvije dijagonale kvadratića gore-lijevo.'},
+{t:'tf',q:'U hrvatskim udžbenicima „smjer” i „orijentacija” sile znače isto.',a:false,e:'Smjer je pravac djelovanja (npr. vodoravni), a orijentacija govori kamo na tom pravcu sila pokazuje (lijevo ili desno).',img:()=>S(`<line x1="15" y1="45" x2="265" y2="45" style="stroke:var(--mut)" stroke-width="1.5" stroke-dasharray="4 4"/>`+A(140,45,230,45,'c2','udesno',190,35)+A(140,45,50,45,'c1','ulijevo',95,35)+T(140,80,'isti smjer (vodoravni), suprotna orijentacija','mut','middle',14),'0 0 280 95')},
+// ===== SET 2 =====
+{t:'tf',q:'Ako je ukupna sila na tijelo nula, tijelo sigurno miruje.',a:false,e:'Tijelo može i mirovati i gibati se jednoliko po pravcu (prvi Newtonov zakon).'},
+{t:'mc',q:'Prvi Newtonov zakon naziva se još i:',o:['zakon tromosti','zakon akcije i reakcije','zakon gravitacije','zakon očuvanja energije'],a:0,e:'Prvi zakon govori o tromosti (inerciji) tijela.'},
+{t:'mc',q:'Mjera tromosti tijela je:',o:['masa','brzina','sila','akceleracija'],a:0,e:'Što je masa veća, tijelo se teže ubrzava i teže zaustavlja.'},
+{t:'tf',q:'Pri naglom kočenju autobusa putnici polete naprijed zbog tromosti.',a:true,e:'Tijelo putnika nastoji zadržati svoju brzinu dok autobus usporava.',img:()=>S(`<rect x="20" y="40" width="230" height="70" rx="12" style="fill:var(--c2)" opacity=".85"/>`+[40,85,130,175].map(x=>`<rect x="${x}" y="52" width="34" height="26" rx="3" style="fill:var(--card)"/>`).join('')+`<circle cx="148" cy="60" r="7" style="fill:var(--ink)"/><line x1="148" y1="67" x2="156" y2="80" style="stroke:var(--ink)" stroke-width="4"/><circle cx="65" cy="112" r="13" style="fill:var(--ink)"/><circle cx="205" cy="112" r="13" style="fill:var(--ink)"/><line x1="0" y1="125" x2="290" y2="125" style="stroke:var(--mut)" stroke-width="2"/>`+A(60,22,200,22,'ok','smjer vožnje',130,14)+A(160,64,185,64,'c1','',0,0)+T(255,150,'naglo kočenje','c1','end',15),'0 0 290 160')},
+{t:'mc',k:'formula',q:'Drugi Newtonov zakon zapisujemo kao:',o:['F = m · a','F = m / a','F = m · v','a = m · F'],a:0,e:'Akceleracija je proporcionalna sili i obrnuto proporcionalna masi: a = F / m, odnosno F = m · a.'},
+{t:'mc',k:'formula',q:'Akceleraciju iz promjene brzine računamo:',o:['a = (v − v_0) / t','a = v · t','a = (v + v_0) / t','a = t / (v − v_0)'],a:0,e:'Akceleracija je promjena brzine podijeljena s vremenom.'},
+{t:'mc',k:'formula',q:'Silu težu računamo formulom:',o:['G = m · g','G = m / g','G = g / m','G = m · v'],a:0,e:'G = m · g, gdje je g ≈ 9,81 m/s².'},
+{t:'num',q:'Kolika je sila potrebna da tijelu mase 750 kg dade akceleraciju 0,3 m/s²?',a:225,u:'N',e:'F = m · a = 750 kg · 0,3 m/s² = 225 N.',img:()=>S(fbox(100,70,[['R',90,'c1','F = ?']],'750 kg')+A(80,20,130,20,'ok','a = 0,3 m/s²',105,12),'0 0 300 110')},
+{t:'num',q:'Sila od 3 N djeluje na tijelo mase 150 g. Kolika je akceleracija?',a:20,u:'m/s²',e:'m = 0,15 kg, a = F / m = 3 N / 0,15 kg = 20 m/s².',img:()=>S(fbox(100,70,[['R',70,'c1','F = 3 N']],'150 g')+A(80,20,130,20,'ok','a = ?',105,12),'0 0 300 110')},
+{t:'num',q:'Kolika je težina tijela mase 10 kg? (g = 9,81 m/s²)',a:98.1,u:'N',e:'G = m · g = 10 kg · 9,81 m/s² = 98,1 N.',img:()=>S(`<line x1="40" y1="60" x2="240" y2="60" style="stroke:var(--mut)" stroke-width="4"/>`+box(140,37,'10 kg')+A(160,60,160,135,'c2','G = ?',195,105),'0 0 280 145')},
+{t:'tf',q:'Masa tijela na Mjesecu manja je nego na Zemlji.',a:false,e:'Masa je ista svugdje. Na Mjesecu je manja težina, jer je g manji.'},
+{t:'tf',q:'Težina tijela na polu malo je veća nego na ekvatoru.',a:true,e:'Na polu je g ≈ 9,83 m/s², a na ekvatoru ≈ 9,78 m/s², pa je G = m · g na polu veća.',img:()=>S(`<circle cx="140" cy="85" r="62" style="fill:var(--earth)"/><line x1="78" y1="85" x2="202" y2="85" style="stroke:var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="140" cy="23" r="5" style="fill:var(--c1)"/><circle cx="202" cy="85" r="5" style="fill:var(--c1)"/>`+T(140,14,'pol','ink','middle',15)+T(212,90,'ekvator','ink','start',15),'0 0 290 160')},
+{t:'mc',q:'Sila na tijelo ostaje ista, a masa tijela se udvostruči. Akceleracija se:',o:['prepolovi','udvostruči','ne mijenja','učetverostruči'],a:0,e:'a = F / m: dvostruka masa daje upola manju akceleraciju.'},
+{t:'mc',q:'Masa tijela ostaje ista, a sila se utrostruči. Akceleracija se:',o:['utrostruči','smanji tri puta','ne mijenja','udeveterostruči'],a:0,e:'a = F / m: akceleracija je proporcionalna sili.'},
+{t:'multi',k:'graph',q:'Koji grafovi prikazuju kako akceleracija ovisi o masi tijela ako je sila stalna?',gen:()=>multi(()=>G('hyp','m','a',pick([1600,2000,2400,2800])),[()=>G('lin','m','a',pick([25,50,70])),()=>G('flat','m','a',pick([50,80])),()=>G('fall','m','a',pick([25,50]))]),at:'hiperbole (akceleracija pada s porastom mase)',e:'a = F / m je obrnuta proporcionalnost: dvostruka masa, upola manja akceleracija. Graf je hiperbola.'},
+{t:'multi',k:'graph',q:'Koji grafovi prikazuju kako sila ovisi o masi tijela ako je akceleracija stalna?',gen:()=>multi(()=>G('lin','m','F',pick([20,45,70,95])),[()=>G('hyp','m','F',2200),()=>G('flat','m','F',pick([55,85])),()=>G('para','m','F',105),()=>G('lin2','m','F',pick([90,105]))]),at:'pravci koji prolaze kroz ishodište',e:'F = m · a je proporcionalnost, pa je graf pravac kroz ishodište. Pravac koji ne kreće iz ishodišta značio bi silu i kad je masa nula.'},
+{t:'multi',k:'graph',q:'Na tijelo koje miruje počne djelovati stalna sila. Koji v-t grafovi prikazuju njegovo gibanje?',gen:()=>multi(()=>G('lin','t','v',pick([20,45,70,95])),[()=>G('flat','t','v',pick([55,85])),()=>G('hyp','t','v',2200),()=>G('para','t','v',105),()=>G('lin2','t','v',pick([90,105]))]),at:'pravci koji rastu iz ishodišta',e:'Stalna sila daje stalnu akceleraciju, pa brzina jednoliko raste od nule: v-t graf je pravac iz ishodišta.'},
+{t:'multi',k:'graph',q:'Rezultantna sila na tijelo koje se giba jednaka je nuli. Koji v-t grafovi to prikazuju?',gen:()=>multi(()=>G('flat','t','v',pick([30,55,80,105])),[()=>G('lin','t','v',pick([30,60])),()=>G('fall','t','v',pick([30,50])),()=>G('para','t','v',105)]),at:'vodoravni pravci (stalna brzina)',e:'Bez rezultantne sile nema akceleracije, pa je brzina stalna: v-t graf je vodoravan pravac.'},
+{t:'tf',q:'Knjiga leži na stolu. Zemlja privlači knjigu, a knjiga privlači Zemlju jednako velikom silom suprotne orijentacije. Te se dvije sile međusobno poništavaju.',a:false,e:'Sila i protusila jesu jednake i suprotne, ali djeluju na dva različita tijela: jedna na knjigu, druga na Zemlju. Poništiti se mogu samo sile koje djeluju na isto tijelo. Knjiga miruje zato što na nju djeluje i stol silom prema gore, a ta sila nije protusila sili teži.',img:()=>S(earth+`<rect x="70" y="95" width="180" height="12" rx="3" style="fill:var(--boxe)"/><rect x="85" y="107" width="10" height="120" style="fill:var(--boxe)"/><rect x="225" y="107" width="10" height="120" style="fill:var(--boxe)"/><rect x="130" y="76" width="60" height="19" rx="2" style="fill:var(--c1)" opacity=".85"/>`+A(160,86,160,150,'c2','',0,0)+T(170,140,'Zemlja vuče knjigu','c2','start',15)+A(160,248,160,195,'cr','',0,0)+T(150,232,'knjiga vuče Zemlju','cr','end',15),'0 0 320 260')},
+{t:'mc',q:'Kamen pada prema Zemlji. Sila kojom kamen privlači Zemlju je:',o:['jednaka sili kojom Zemlja privlači kamen','mnogo manja od sile kojom Zemlja privlači kamen','veća od sile kojom Zemlja privlači kamen','jednaka nuli'],a:0,e:'Treći Newtonov zakon. Zemlja se ne giba primjetno jer ima golemu masu, pa je njezina akceleracija a = F / m zanemarivo mala.',img:()=>S(earth+`<path d="M150 40 L172 36 L180 52 L166 64 L148 58 Z" style="fill:var(--mut)"/>`+A(163,62,163,130,'c2','Zemlja → kamen',245,100)+`<line x1="163" y1="240" x2="163" y2="200" style="stroke:var(--cr)" stroke-width="3" stroke-dasharray="6 5"/>`+T(205,222,'kamen → Zemlja = ?','cr','start',15),'0 0 320 260')},
+{t:'mc',q:'Dvoje ljudi vuče dinamometar, svatko silom od 100 N u suprotnom smjeru. Dinamometar pokazuje:',o:['100 N','200 N','0 N','50 N'],a:0,e:'Dinamometar pokazuje silu napetosti, a ona je jednaka sili na jednom kraju: 100 N. Isto bi pokazao i da je jednim krajem zakvačen za zid.',img:()=>S(`<rect x="100" y="40" width="100" height="36" rx="8" style="fill:var(--card);stroke:var(--ink)" stroke-width="2"/><polyline points="108,58 116,48 124,68 132,48 140,68 148,48 156,68 164,48 172,68 180,48 192,58" fill="none" style="stroke:var(--ink)" stroke-width="2"/>`+T(150,30,'? N','pri','middle',16)+A(100,58,20,58,'c1','100 N',60,48)+A(200,58,280,58,'c2','100 N',240,48),'0 0 300 90')},
+{t:'mc',q:'Padobranac mase 100 kg pada stalnom brzinom. Kolika je sila otpora zraka? (g = 10 m/s²)',o:['1000 N','0 N','100 N','više od 1000 N'],a:0,e:'Stalna brzina znači da je ukupna sila nula, pa je otpor zraka jednak težini: 100 kg · 10 m/s² = 1000 N.',img:()=>S(`<path d="M95 95 Q160 35 225 95 Z" style="fill:var(--c1)" opacity=".8"/><line x1="97" y1="95" x2="160" y2="160" style="stroke:var(--ink)"/><line x1="223" y1="95" x2="160" y2="160" style="stroke:var(--ink)"/><circle cx="160" cy="160" r="8" style="fill:var(--ink)"/><line x1="160" y1="168" x2="160" y2="195" style="stroke:var(--ink)" stroke-width="4"/><line x1="160" y1="195" x2="152" y2="212" style="stroke:var(--ink)" stroke-width="3"/><line x1="160" y1="195" x2="168" y2="212" style="stroke:var(--ink)" stroke-width="3"/>`+A(160,62,160,10,'c2','F_otpora = ?',235,32)+A(175,190,175,245,'cr','G',192,225)+T(60,190,'m = 100 kg','ink','middle',15)+T(60,212,'v = stalna','ok','middle',15),'0 0 300 250')},
+{t:'mc',q:'Na tijelo djeluju 5 N udesno i 3 N ulijevo. Kojom silom F_3 treba djelovati da se tijelo giba stalnom brzinom?',o:['2 N ulijevo','2 N udesno','8 N ulijevo','nije potrebna dodatna sila'],a:0,e:'Za stalnu brzinu ukupna sila mora biti nula. Sada je rezultanta 2 N udesno, pa F_3 = 2 N ulijevo.',img:()=>S(fbox(160,70,[['R',75,'c1','5 N'],['L',45,'c2','3 N']])+T(160,25,'F_3 = ?','cr','middle',16)+T(160,120,'brzina mora biti stalna','ok','middle',14),'0 0 320 130')},
+{t:'num',q:'Automobil mase 1000 kg ubrza od 36 km/h do 72 km/h za 10 s. Kolika je rezultantna sila?',a:1000,u:'N',e:'36 km/h = 10 m/s, 72 km/h = 20 m/s. a = (20 − 10) / 10 = 1 m/s², F = 1000 kg · 1 m/s² = 1000 N.',img:()=>S(car(40,60,'1000 kg')+A(185,72,255,72,'c1','F = ?',220,62)+T(150,24,'36 km/h → 72 km/h za 10 s','ink','middle',15),'0 0 300 115')},
+{t:'num',q:'Automobil iz mirovanja za 10 s postigne brzinu 108 km/h. Kolika je akceleracija?',a:3,u:'m/s²',e:'108 km/h = 30 m/s, a = (30 − 0) / 10 = 3 m/s².',img:()=>S(car(40,60)+A(70,30,140,30,'ok','a = ?',105,22)+T(230,30,'0 → 108 km/h','ink','middle',15)+T(230,50,'za 10 s','ink','middle',15),'0 0 300 115')},
+{t:'match',q:'Poveži Newtonov zakon s primjerom.',p:[['1. zakon (tromost)','putnici polete naprijed kad autobus naglo zakoči'],['2. zakon (F = m · a)','jače guranje kolica daje veće ubrzanje'],['3. zakon (akcija i reakcija)','veslo gura vodu unatrag, a voda čamac naprijed'],['sila teža','jabuka pada prema tlu']],e:'Svaki primjer pokazuje jedan od zakona ili silu težu.'},
+{t:'match',q:'Poveži formulu s odgovarajućim izračunom.',p:[['F = m · a','m = 2 kg, a = 3 m/s² → 6 N'],['a = (v − v_0) / t','5 m/s → 25 m/s za 5 s → 4 m/s²'],['G = m · g','m = 10 kg → 98,1 N'],['F_R = √(F_1² + F_2²)','3 N i 4 N okomito → 5 N'],['a = F / m','3 N na 0,15 kg → 20 m/s²']],e:'Uvijek prvo prepoznaj što se traži, pa odaberi formulu.'},
+{t:'mc',q:'Knjiga težine 20 N leži na podu, a ruka je pritišće prema dolje silom 25 N. Kolikom silom pod djeluje na knjigu?',o:['45 N','25 N','20 N','5 N'],a:0,e:'Prema dolje djeluje 20 N + 25 N = 45 N. Knjiga miruje, pa pod djeluje silom 45 N prema gore.',img:()=>S(`<rect x="0" y="150" width="320" height="40" style="fill:var(--earth)" opacity=".6"/><rect x="110" y="122" width="100" height="28" rx="3" style="fill:var(--c1)" opacity=".85"/><rect x="118" y="38" width="56" height="34" rx="14" style="fill:var(--box);stroke:var(--boxe)" stroke-width="2"/>`+T(146,60,'ruka','ink','middle',14)+A(146,72,146,120,'c2','F_ruke = 25 N',70,100)+A(190,136,190,185,'cr','G = 20 N',250,180)+A(160,190,160,152,'ok','N = ?',122,182),'0 0 320 195')},
+{t:'mc',k:'img',q:'Knjiga miruje na stolu. Koji crtež ispravno prikazuje sile na knjigu?',imgo:true,
+ o:(()=>{const kn=`<line x1="25" y1="96" x2="195" y2="96" style="stroke:var(--mut)" stroke-width="5"/><rect x="82" y="72" width="56" height="24" rx="3" style="fill:var(--c1)" opacity=".85"/>`;
+ return[S(kn+A(110,84,110,152,'c2','G',128,138)+A(110,72,110,4,'cr','N',128,20),'0 0 220 160'),S(kn+A(110,84,110,152,'c2','G',128,138),'0 0 220 160'),S(kn+A(110,84,110,152,'c2','G',128,138)+A(110,72,110,40,'cr','N',128,50),'0 0 220 160'),S(kn+A(110,84,110,122,'c2','G',128,116)+A(110,72,110,4,'cr','N',128,20),'0 0 220 160')]})(),a:0,
+ at:'crtež sa silom teže G prema dolje i jednako dugom silom podloge N prema gore',e:'Knjiga miruje, pa je ukupna sila nula: sila podloge N jednaka je sili teži G.'},
+{t:'mc',k:'unit',q:'U kojoj mjernoj jedinici izražavamo težinu tijela?',o:['N','kg','m/s²','kg·m/s'],a:0,e:'Težina je sila, pa je izražavamo u njutnima. Masa se izražava u kilogramima.'}
+];
+const KL={tf:'Točno ili netočno',mc:'Odaberi točan odgovor',formula:'Odaberi formulu',unit:'Odaberi jedinicu',conv:'Pretvorba jedinica',img:'Odaberi crtež',graph:'Odaberi graf',match:'Poveži parove',num:'Izračunaj',draw:'Nacrtaj komponente'};
+const L='ABCD';
+const app=document.getElementById('app');
+let st={},cleanup=null;
+const ansText=q=>q.t=='tf'?(q.a?'Točno':'Netočno'):q.t=='num'?fm(q.a,2)+' '+q.u:q.t=='match'?q.p.map(p=>p[0]+' → '+p[1]).join('; '):(q.at||q.o[q.a]);
+const tabs=v=>{document.getElementById('tq').classList.toggle('on',v=='q');document.getElementById('tx').classList.toggle('on',v=='x')};
+
+// ---------- kviz ----------
+function home(){
+ tabs('q');st={view:'home'};
+ app.innerHTML=`<div class="card"><h2 style="font-size:26px">Odaberi set pitanja</h2>
+ <p style="margin:8px 0 0;color:var(--soft)">Svako pitanje nosi 1 bod. Nakon svakog odgovora vidiš rješenje i objašnjenje.</p>
+ <div class="sets">
+  <button class="set" data-s="1">${S(A(20,60,120,60,'c2')+A(120,60,180,15,'c1')+A(20,60,180,15,'cr'),'0 0 200 75')}<b>Set 1</b><span>Pitanja 1–30 · veličine, jedinice, zbrajanje i rastavljanje sila</span></button>
+  <button class="set" data-s="2">${S('<path d="M20 65 L180 12" fill="none" style="stroke:var(--cr)" stroke-width="4" stroke-linecap="round"/><line x1="20" y1="66" x2="186" y2="66" style="stroke:var(--mut)" stroke-width="2"/>','0 0 200 75')}<b>Set 2</b><span>Pitanja 31–60 · Newtonovi zakoni, težina, grafovi</span></button>
+  <button class="set" data-s="3">${S(A(30,60,170,60,'c2')+A(30,60,30,10,'c1')+A(30,60,170,10,'cr'),'0 0 200 75')}<b>Svih 60</b><span>Cijeli kviz od početka do kraja</span></button>
+ </div>
+ <label class="chk"><input type="checkbox" id="mix"> Promiješaj redoslijed pitanja</label></div>`;
+ app.querySelectorAll('.set').forEach(b=>b.onclick=()=>{const s=+b.dataset.s,all=[...Q.keys()];
+  start(s==1?all.slice(0,30):s==2?all.slice(30):all,s,document.getElementById('mix').checked)});
+}
+function start(list,set,mix){st={view:'q',set,mix,base:list.slice(),list:mix?sh(list):list.slice(),i:0,score:0,wrong:[],retry:false};show()}
+function show(){
+ const n=st.list[st.i],q=Q[n],k=q.k||q.t,tot=st.list.length;st.done=false;st.pick=null;st.sel=new Set();
+ let body='',hint='';
+ if(q.t=='tf')body=`<div class="opts tf"><button class="opt" data-v="1">Točno</button><button class="opt" data-v="0">Netočno</button></div>`;
+ if(q.t=='mc'){st.ord=sh([...q.o.keys()]);const im=!!q.imgo;body=`<div class="opts ${im?'img':''}">${st.ord.map((oi,i)=>`<button class="opt" data-v="${oi}"><span class="l">${L[i]}</span>${im?q.o[oi]:`<span>${sb(q.o[oi])}</span>`}</button>`).join('')}</div>`}
+ if(q.t=='multi'){st.items=q.gen();hint='Može biti više točnih odgovora. Označi sve točne.';body=`<div class="opts img">${st.items.map((it,i)=>`<button class="opt multi" data-v="${i}"><span class="l">${L[i]}</span>${it.svg}</button>`).join('')}</div>`}
+ if(q.t=='num')body=`<div class="num"><input id="ni" inputmode="decimal" autocomplete="off" placeholder="upiši broj"><span class="u">${q.u}</span></div><p class="note">Decimalni broj možeš upisati sa zarezom ili točkom.</p>`;
+ if(q.t=='match'){st.place=q.p.map(()=>null);st.pool=sh([...q.p.keys()]);st.chip=null;hint='Povuci oblačić do odgovarajućeg retka, ili dodirni oblačić pa redak.';body=`<div id="mt"></div><div class="pool" id="pool"></div>`}
+ if(q.t=='draw'){hint='Odaberi komponentu, pa na njezinom pravcu dodirni početak i kraj vektora (ili povuci prstom).';body=`<div class="tools"><button class="tool t1 on" data-k="1">Crtam F<sub>1</sub></button><button class="tool t2" data-k="2">Crtam F<sub>2</sub></button><button class="tool" id="clr">Obriši</button></div><svg class="dsv" id="dsv" viewBox="0 0 360 300"></svg>`}
+ app.innerHTML=`<div class="meta"><span>Pitanje <b>${st.i+1}</b> od ${tot}${st.retry?' · ponavljanje netočnih':''}</span><span>Bodovi: <b id="sc">${st.score}</b></span></div>
+ <div class="bar"><i style="width:${st.i/tot*100}%"></i></div>
+ <div class="card"><span class="tag">${KL[k]}</span><p class="q">${n+1}. ${sb(q.q)}</p>${hint?`<p class="hint">${hint}</p>`:''}${q.img?`<div class="qimg">${q.img()}</div>`:''}${body}
+ <div class="fb" id="fb"></div>
+ <div class="act"><button class="btn sec" id="quit">Prekini</button><button class="btn" id="go" disabled>Provjeri</button></div></div>`;
+ const go=document.getElementById('go');
+ if(q.t=='multi')app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(st.done)return;const v=+b.dataset.v;st.sel.has(v)?st.sel.delete(v):st.sel.add(v);b.classList.toggle('sel');go.disabled=!st.sel.size});
+ else app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(st.done)return;app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');st.pick=+b.dataset.v;go.disabled=false});
+ const ni=document.getElementById('ni');if(ni){ni.oninput=()=>go.disabled=!ni.value.trim();ni.focus()}
+ if(q.t=='match')matchUI(q,go);
+ if(q.t=='draw')drawUI(q,go);
+ go.onclick=()=>st.done?next():check();
+ document.getElementById('quit').onclick=home;
+}
+// --- povezivanje povlačenjem ---
+function matchUI(q,go){
+ const mt=document.getElementById('mt'),pool=document.getElementById('pool');
+ const chip=i=>`<button class="chip${st.chip===i?' pick':''}" data-c="${i}">${sb(q.p[i][1])}</button>`;
+ const render=()=>{
+  mt.innerHTML=q.p.map((p,i)=>`<div class="mrow"><span class="lf">${q.m?q.m[i]:''}<span>${sb(p[0])}</span></span><div><div class="slot${st.chip!=null&&!st.done?' ready':''}" data-s="${i}">${st.place[i]!=null?chip(st.place[i]):''}</div><div class="corr" id="cr${i}"></div></div></div>`).join('');
+  pool.innerHTML=st.pool.map(chip).join('');
+  go.disabled=st.place.some(x=>x==null);
+ };
+ const put=(c,s)=>{st.pool=st.pool.filter(x=>x!==c);const f=st.place.indexOf(c);if(f>-1)st.place[f]=null;
+  if(s==null)st.pool.push(c);else{if(st.place[s]!=null)st.pool.push(st.place[s]);st.place[s]=c}st.chip=null;render()};
+ let drag=null;
+ const card=app.querySelector('.card');
+ card.addEventListener('pointerdown',e=>{if(st.done)return;const c=e.target.closest('.chip');if(!c)return;e.preventDefault();drag={c:+c.dataset.c,el:c,x:e.clientX,y:e.clientY,g:null};});
+ const mv=e=>{if(!drag)return;if(!drag.g&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){const r=drag.el.getBoundingClientRect();drag.g=drag.el.cloneNode(true);drag.g.classList.add('ghost');drag.g.style.width=r.width+'px';drag.ox=e.clientX-r.left;drag.oy=e.clientY-r.top;document.body.appendChild(drag.g);drag.el.classList.add('dim')}
+  if(drag.g){drag.g.style.left=(e.clientX-drag.ox)+'px';drag.g.style.top=(e.clientY-drag.oy)+'px';app.querySelectorAll('.slot').forEach(s=>s.classList.remove('over'));const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.slot');if(t)t.classList.add('over')}};
+ const up=e=>{if(!drag)return;const d=drag;drag=null;
+  if(d.g){d.g.remove();const t=document.elementFromPoint(e.clientX,e.clientY);const s=t?.closest('.slot'),p=t?.closest('.pool');if(s)put(d.c,+s.dataset.s);else if(p)put(d.c,null);else render()}
+  else{const inSlot=d.el.closest('.slot');if(inSlot&&st.chip==null)put(d.c,null);else{st.chip=st.chip===d.c?null:d.c;render()}}};
+ window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);
+ cleanup=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up)};
+ mt.addEventListener('click',e=>{if(st.done)return;const s=e.target.closest('.slot');if(s&&st.chip!=null&&!e.target.closest('.chip'))put(st.chip,+s.dataset.s)});
+ st.renderMatch=render;render();
+}
+// --- crtanje komponenti ---
+function drawUI(q,go){
+ const svg=document.getElementById('dsv'),U=30,[ox,oy]=q.o;
+ st.dw={cur:1,c:{1:null,2:null},pend:null,show:false};
+ const dir=k=>k==1?q.u:q.v,P=(k,t)=>[ox+t*dir(k)[0]*U,oy-t*dir(k)[1]*U];
+ const line=k=>{const d=dir(k),[a,b]=P(k,-12),[c,e]=P(k,12);return `<line x1="${a}" y1="${b}" x2="${c}" y2="${e}" style="stroke:var(--${k==1?'c1':'c2'})" stroke-width="1.6" stroke-dasharray="7 5" opacity=".7"/>`};
+ const grid=()=>{let g='';for(let x=ox%U;x<=360;x+=U)g+=`<line x1="${x}" y1="0" x2="${x}" y2="300" style="stroke:var(--grid)" stroke-width="1"/>`;for(let y=oy%U;y<=300;y+=U)g+=`<line x1="0" y1="${y}" x2="360" y2="${y}" style="stroke:var(--grid)" stroke-width="1"/>`;return g};
+ const lab=k=>{const d=dir(k),[x,y]=P(k,(k==1?q.a:q.b)+2.3);return T(x+(d[0]==0?18:0),y+(d[0]==0?0:18),k==1?'pravac F_1':'pravac F_2',k==1?'c1':'c2','middle',13)};
+ const fx=ox+q.F[0]*U,fy=oy-q.F[1]*U;
+ const draw=()=>{let s=grid()+line(1)+line(2)+lab(1)+lab(2)+A(ox,oy,fx,fy,'cr','F',(ox+fx)/2+(q.F[0]<0?-14:-12),(oy+fy)/2-6)+`<circle cx="${ox}" cy="${oy}" r="5" style="fill:var(--ink)"/>`+T(ox,oy+22,'hvatište','ink','middle',13);
+  if(st.dw.show)[1,2].forEach(k=>{const t=k==1?q.a:q.b,[x,y]=P(k,t);s+=D(fx,fy,x,y)+A(ox,oy,x,y,'ok','',0,0,true)});
+  [1,2].forEach(k=>{const c=st.dw.c[k];if(!c)return;const[a,b]=P(k,c.s),[x,y]=P(k,c.e);
+   if(c.s==c.e)s+=`<circle cx="${a}" cy="${b}" r="6" style="fill:var(--${k==1?'c1':'c2'})"/>`;else{const nn=[-(y-b),x-a],L=Math.hypot(...nn);s+=A(a,b,x,y,k==1?'c1':'c2','F_'+k,(a+x)/2+nn[0]/L*16,(b+y)/2+nn[1]/L*16+5)}});
+  svg.innerHTML=s;
+  go.disabled=st.done?false:!(st.dw.c[1]&&st.dw.c[2]&&st.dw.c[1].s!=st.dw.c[1].e&&st.dw.c[2].s!=st.dw.c[2].e&&st.dw.pend==null)};
+ const tOf=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());const d=dir(st.dw.cur),gx=(p.x-ox)/U,gy=(oy-p.y)/U;return Math.max(-10,Math.min(10,Math.round((gx*d[0]+gy*d[1])/(d[0]**2+d[1]**2))))};
+ let dragging=false;
+ svg.addEventListener('pointerdown',e=>{if(st.done)return;e.preventDefault();const t=tOf(e),k=st.dw.cur;
+  if(st.dw.pend==null){st.dw.pend=t;st.dw.c[k]={s:t,e:t};dragging=true;svg.setPointerCapture(e.pointerId)}else{st.dw.c[k].e=t;st.dw.pend=null}draw()});
+ svg.addEventListener('pointermove',e=>{if(!dragging||st.dw.pend==null)return;st.dw.c[st.dw.cur].e=tOf(e);draw()});
+ svg.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;const t=tOf(e),k=st.dw.cur;if(t!=st.dw.pend){st.dw.c[k].e=t;st.dw.pend=null}else st.dw.c[k].e=t;draw()});
+ app.querySelectorAll('.tool[data-k]').forEach(b=>b.onclick=()=>{if(st.done)return;const k=st.dw.cur;if(st.dw.pend!=null){st.dw.c[k]=null;st.dw.pend=null}st.dw.cur=+b.dataset.k;app.querySelectorAll('.tool[data-k]').forEach(x=>x.classList.toggle('on',x==b));draw()});
+ document.getElementById('clr').onclick=()=>{if(st.done)return;st.dw.c[st.dw.cur]=null;st.dw.pend=null;draw()};
+ st.redraw=draw;draw();
+}
+function check(){
+ const q=Q[st.list[st.i]];let ok=false,extra='';
+ if(q.t=='tf'){ok=(st.pick==1)==q.a;app.querySelectorAll('.opt').forEach(b=>{const v=b.dataset.v=='1';if(v==q.a)b.classList.add('good');else if(b.classList.contains('sel'))b.classList.add('bad')})}
+ if(q.t=='mc'){ok=st.pick==q.a;app.querySelectorAll('.opt').forEach(b=>{if(+b.dataset.v==q.a)b.classList.add('good');else if(b.classList.contains('sel'))b.classList.add('bad')})}
+ if(q.t=='multi'){ok=st.items.every((it,i)=>it.ok==st.sel.has(i));app.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.v,it=st.items[i];b.classList.remove('sel');if(it.ok)b.classList.add(st.sel.has(i)?'good':'miss');else if(st.sel.has(i))b.classList.add('bad')});
+  extra=`<p><strong>Točni su:</strong> ${st.items.map((it,i)=>it.ok?L[i]:null).filter(Boolean).join(', ')}</p>`}
+ if(q.t=='num'){const ni=document.getElementById('ni'),v=parseFloat(ni.value.replace(',','.').replace(/\s/g,''));ok=!isNaN(v)&&Math.abs(v-q.a)<=Math.max(Math.abs(q.a)*.01,.005);ni.classList.add(ok?'good':'bad');ni.disabled=true}
+ if(q.t=='match'){st.done=true;ok=st.place.every((c,i)=>c===i);st.renderMatch();app.querySelectorAll('.slot').forEach(s=>{const i=+s.dataset.s,g=st.place[i]===i;s.classList.add(g?'good':'bad');if(!g)document.getElementById('cr'+i).innerHTML='Točno: '+sb(q.p[i][1])})}
+ if(q.t=='draw'){const c=st.dw.c;const n1=x=>x?{s:Math.min(x.s,x.e)==0&&x.s==0?0:x.s,e:x.e}:null;ok=c[1].s==0&&c[1].e==q.a&&c[2].s==0&&c[2].e==q.b;
+  if(!ok){st.dw.show=true;extra='<p>Točne komponente su ucrtane zelenom isprekidanom linijom.</p>'}st.done=true;st.redraw()}
+ app.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+ if(ok)st.score++;else st.wrong.push(st.list[st.i]);
+ const fb=document.getElementById('fb');fb.className='fb show '+(ok?'ok':'no');
+ fb.innerHTML=`<h3>${ok?'Točno! +1 bod':'Netočno'}</h3>${ok||q.t=='multi'||q.t=='match'||q.t=='draw'?'':`<p><strong>Točan odgovor:</strong> ${sb(ansText(q))}</p>`}${extra}<p>${sb(q.e)}</p>`;
+ st.done=true;const go=document.getElementById('go');go.textContent=st.i+1<st.list.length?'Sljedeće pitanje':'Pogledaj rezultat';go.disabled=false;
+ document.getElementById('sc').textContent=st.score;
+}
+function next(){if(cleanup){cleanup();cleanup=null}st.i++;if(st.i<st.list.length){show();window.scrollTo({top:0})}else end()}
+function end(){
+ const tot=st.list.length,p=Math.round(st.score/tot*100),w=st.wrong;
+ const msg=p>=90?'Odlično, gradivo je savladano!':p>=75?'Vrlo dobro, još malo ponavljanja.':p>=50?'Dobar početak. Ponovi netočna pitanja.':'Prođi teoriju još jednom pa pokušaj ponovno.';
+ app.innerHTML=`<div class="card"><span class="tag">${st.retry?'Rezultat ponavljanja':'Rezultat'}</span>
+ <div class="res"><div class="big">${st.score}<small> / ${tot}</small></div><div><p><strong>${p} %</strong> točnih odgovora</p><p style="color:var(--soft)">${msg}</p></div></div>
+ <div class="bar" style="margin-top:18px"><i style="width:${p}%"></i></div>
+ <div class="act" style="justify-content:flex-start">
+  ${w.length?`<button class="btn" id="rw">Ponovi netočna (${w.length})</button>`:''}
+  <button class="btn ${w.length?'sec':''}" id="rs">Kreni ispočetka</button>
+  <button class="btn sec" id="hm">Odaberi drugi set</button></div>
+ ${w.length?`<div class="rev"><h3>Netočno odgovorena pitanja</h3>${w.map(n=>`<div class="ri"><span class="n">Pitanje ${n+1}</span><div>${sb(Q[n].q)}</div><div>Točno: <b>${sb(ansText(Q[n]))}</b></div></div>`).join('')}</div>`:''}</div>`;
+ const rw=document.getElementById('rw');if(rw)rw.onclick=()=>{st={...st,view:'q',list:st.mix?sh(w):w.slice(),i:0,score:0,wrong:[],retry:true};show()};
+ document.getElementById('rs').onclick=()=>start(st.base,st.set,st.mix);
+ document.getElementById('hm').onclick=home;
+}
+
+// ---------- interaktivni prikazi ----------
+function explore(){
+ if(cleanup){cleanup();cleanup=null}
+ tabs('x');st={view:'x'};
+ app.innerHTML=`<div class="card"><h2>Komponente i rezultanta</h2><p class="lead">Ishodište je nepomično. Povuci vrhove sila F<sub>1</sub> i F<sub>2</sub>: mijenjaš im duljinu i kut, a rezultanta F<sub>R</sub> se crta sama. Jedan kvadratić je 1 N.</p>
+ <div class="xp"><svg id="ex1" viewBox="0 0 400 320"></svg><div><div class="info" id="in1"></div><div class="pre">
+ <button class="btn sec sm" data-p="0">Ista orijentacija</button><button class="btn sec sm" data-p="1">Suprotna orijentacija</button><button class="btn sec sm" data-p="2">Okomite</button><button class="btn sec sm" data-p="3">Pod kutom</button></div></div></div></div>
+ <div class="card"><h2>v-t graf vožnje</h2><p class="lead">Dodirni bilo koje mjesto na liniji grafa: sa strane piše što vozilo u tom dijelu radi i kolika je akceleracija.</p>
+ <div class="xp"><svg id="ex2" viewBox="0 0 420 300"></svg><div class="info" id="in2"></div></div></div>
+ <div class="card"><h2>F-m graf (stalna akceleracija)</h2><p class="lead">Dodirni pravac da vidiš koliku silu treba tijelu te mase. Klizačem mijenjaš akceleraciju.</p>
+ <div class="xp"><div><svg id="ex3" viewBox="0 0 420 300"></svg><div class="sl"><span>a =</span><input type="range" id="sa" min="1" max="5" step="0.5" value="2"><b id="sav">2 m/s²</b></div></div><div class="info" id="in3"></div></div></div>
+ <div class="card"><h2>a-m graf (stalna sila)</h2><p class="lead">Dodirni krivulju da vidiš akceleraciju tijela te mase. Klizačem mijenjaš silu.</p>
+ <div class="xp"><div><svg id="ex4" viewBox="0 0 420 300"></svg><div class="sl"><span>F =</span><input type="range" id="sf" min="2" max="20" step="1" value="12"><b id="sfv">12 N</b></div></div><div class="info" id="in4"></div></div></div>`;
+ forces();
+ // v-t
+ const seg=[{t0:0,t1:4,v0:5,v1:5,h:'Jednoliko gibanje (mala brzina)',x:'Brzina je stalna, 5 m/s. Akceleracija je 0, pa je i rezultantna sila 0: vučna sila motora jednaka je otporima.'},
+  {t0:4,t1:8,v0:5,v1:20,h:'Ubrzavanje',x:'Brzina jednoliko raste, pa je akceleracija stalna. Rezultantna sila djeluje u smjeru gibanja.'},
+  {t0:8,t1:14,v0:20,v1:20,h:'Jednoliko gibanje (veća brzina)',x:'Brzina je stalna, 20 m/s. Akceleracija je 0 i rezultantna sila je 0, iako se vozilo giba (prvi Newtonov zakon).'},
+  {t0:14,t1:18,v0:20,v1:0,h:'Kočenje do zaustavljanja',x:'Brzina jednoliko pada do nule. Akceleracija je negativna (usporavanje), a rezultantna sila djeluje suprotno od gibanja.'}];
+ const vt=t=>{const s=seg.find(s=>t<=s.t1)||seg[3];return s.v0+(s.v1-s.v0)*(t-s.t0)/(s.t1-s.t0)};
+ plot('ex2','in2',{xmax:18,ymax:25,xs:2,ys:5,xl:'t / s',yl:'v / (m/s)',f:vt,x0:0,sel:6,
+  hl:(t,X,Y)=>{const s=seg.find(s=>t<=s.t1)||seg[3];return `<rect x="${X(s.t0)}" y="${Y(25)}" width="${X(s.t1)-X(s.t0)}" height="${Y(0)-Y(25)}" style="fill:var(--hl)"/><line x1="${X(s.t0)}" y1="${Y(s.v0)}" x2="${X(s.t1)}" y2="${Y(s.v1)}" style="stroke:var(--c1)" stroke-width="7" stroke-linecap="round" opacity=".55"/>`},
+  info:t=>{const s=seg.find(s=>t<=s.t1)||seg[3],a=(s.v1-s.v0)/(s.t1-s.t0);
+   return `<h3>${s.h}</h3><p>Od <b>t = ${s.t0} s</b> do <b>t = ${s.t1} s</b>.</p><p>${s.x}</p><p class="eq">a = (${s.v1} − ${s.v0}) / (${s.t1} − ${s.t0}) = ${fm(a,2)} m/s²</p><p>U trenutku t = ${fm(t)} s brzina je ${fm(vt(t))} m/s.</p>`}});
+ // F-m
+ const c3={xmax:10,ymax:50,xs:2,ys:10,xl:'m / kg',yl:'F / N',a:2,f:m=>c3.a*m,x0:0,sel:4,
+  info:m=>{const F=c3.a*m,m2=m*2<=10?m*2:m/2;return `<h3>F = m · a</h3><p>Masa m = <b>${fm(m)} kg</b>, akceleracija a = <b>${fm(c3.a)} m/s²</b>.</p><p class="eq">F = ${fm(m)} · ${fm(c3.a)} = ${fm(F)} N</p><p>${m*2<=10?'Dvostruka':'Upola manja'} masa (${fm(m2)} kg) traži ${m*2<=10?'dvostruku':'upola manju'} silu: ${fm(c3.a*m2)} N. Zato je graf pravac kroz ishodište.</p>`}};
+ const p3=plot('ex3','in3',c3);
+ const sa=document.getElementById('sa');sa.oninput=()=>{c3.a=+sa.value;document.getElementById('sav').textContent=fm(c3.a)+' m/s²';p3()};
+ // a-m
+ const c4={xmax:10,ymax:20,xs:2,ys:4,xl:'m / kg',yl:'a / (m/s²)',F:12,f:m=>c4.F/m,x0:.3,sel:2,
+  info:m=>{const a=c4.F/m,m2=m*2<=10?m*2:m/2;return `<h3>a = F / m</h3><p>Sila F = <b>${c4.F} N</b>, masa m = <b>${fm(m)} kg</b>.</p><p class="eq">a = ${c4.F} / ${fm(m)} = ${fm(a,2)} m/s²</p><p>${m*2<=10?'Dvostruka':'Upola manja'} masa (${fm(m2)} kg) daje ${m*2<=10?'upola manju':'dvostruku'} akceleraciju: ${fm(c4.F/m2,2)} m/s². Zato je graf hiperbola.</p>`}};
+ const p4=plot('ex4','in4',c4);
+ const sf=document.getElementById('sf');sf.oninput=()=>{c4.F=+sf.value;document.getElementById('sfv').textContent=c4.F+' N';p4()};
+}
+function plot(id,iid,c){
+ const svg=document.getElementById(id),inf=document.getElementById(iid),W=420,H=300,Lm=52,Rm=18,Tm=16,Bm=44;
+ const X=x=>Lm+x/c.xmax*(W-Lm-Rm),Y=y=>H-Bm-y/c.ymax*(H-Tm-Bm);
+ const draw=()=>{let s=`<defs><clipPath id="cl${id}"><rect x="${Lm}" y="${Tm}" width="${W-Lm-Rm}" height="${H-Tm-Bm}"/></clipPath></defs>`;
+  if(c.hl)s+=c.hl(c.sel,X,Y);
+  for(let x=0;x<=c.xmax;x+=c.xs)s+=`<line x1="${X(x)}" y1="${Tm}" x2="${X(x)}" y2="${H-Bm}" style="stroke:var(--grid)"/>`+T(X(x),H-Bm+20,String(x),'soft','middle',14);
+  for(let y=0;y<=c.ymax;y+=c.ys)s+=`<line x1="${Lm}" y1="${Y(y)}" x2="${W-Rm}" y2="${Y(y)}" style="stroke:var(--grid)"/>`+T(Lm-8,Y(y)+5,String(y),'soft','end',14);
+  s+=`<line x1="${Lm}" y1="${H-Bm}" x2="${W-Rm}" y2="${H-Bm}" style="stroke:var(--ink)" stroke-width="2"/><line x1="${Lm}" y1="${H-Bm}" x2="${Lm}" y2="${Tm}" style="stroke:var(--ink)" stroke-width="2"/>`+T(W-Rm,H-6,c.xl,'ink','end',14)+T(Lm+6,Tm+12,c.yl,'ink','start',14);
+  const pts=[];for(let i=0;i<=240;i++){const x=c.x0+(c.xmax-c.x0)*i/240;pts.push(X(x).toFixed(1)+','+Y(Math.min(c.f(x),c.ymax*2)).toFixed(1))}
+  s+=`<polyline points="${pts.join(' ')}" fill="none" style="stroke:var(--cr)" stroke-width="3.5" stroke-linejoin="round" clip-path="url(#cl${id})"/>`;
+  const x=c.sel,y=c.f(x);if(y<=c.ymax){s+=D(X(x),Y(y),X(x),H-Bm)+D(X(x),Y(y),Lm,Y(y))+`<circle cx="${X(x)}" cy="${Y(y)}" r="8" style="fill:var(--pri);stroke:var(--bg)" stroke-width="3"/>`}
+  svg.innerHTML=s;inf.innerHTML=c.info(x)};
+ const at=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());let x=(p.x-Lm)/(W-Lm-Rm)*c.xmax;x=Math.max(c.x0,Math.min(c.xmax,x));
+  if(c.ymax&&c.f(x)>c.ymax){let lo=x,hi=c.xmax;for(let i=0;i<30;i++){const m=(lo+hi)/2;c.f(m)>c.ymax?lo=m:hi=m}x=hi}c.sel=Math.round(x*10)/10;draw()};
+ let down=false;
+ svg.addEventListener('pointerdown',e=>{down=true;svg.setPointerCapture(e.pointerId);at(e)});
+ svg.addEventListener('pointermove',e=>{if(down)at(e)});
+ svg.addEventListener('pointerup',()=>down=false);
+ draw();return draw;
+}
+function forces(){
+ const svg=document.getElementById('ex1'),inf=document.getElementById('in1'),U=25,ox=200,oy=170;
+ const v={1:[5,2],2:[1,4]};const P=([x,y])=>[ox+x*U,oy-y*U];
+ const pres=[[[4,0],[3,0]],[[5,0],[-3,0]],[[4,0],[0,3]],[[5,1],[1,4]]];
+ const draw=()=>{let s='';for(let x=0;x<=400;x+=U)s+=`<line x1="${x}" y1="0" x2="${x}" y2="320" style="stroke:var(--grid)"/>`;for(let y=oy%U;y<=320;y+=U)s+=`<line x1="0" y1="${y}" x2="400" y2="${y}" style="stroke:var(--grid)"/>`;
+  const a=v[1],b=v[2],r=[a[0]+b[0],a[1]+b[1]],[ax,ay]=P(a),[bx,by]=P(b),[rx,ry]=P(r);
+  s+=D(ax,ay,rx,ry)+D(bx,by,rx,ry);
+  const la=Math.hypot(...a),lb=Math.hypot(...b),lr=Math.hypot(...r);
+  if(lr>0.01)s+=A(ox,oy,rx,ry,'cr','F_R',rx+(r[0]>=0?18:-18),ry+(r[1]>=0?-8:20));
+  s+=A(ox,oy,ax,ay,'c1','F_1',ax+(a[0]>=0?16:-16),ay-12)+A(ox,oy,bx,by,'c2','F_2',bx+(b[0]>=0?16:-16),by-12);
+  s+=`<circle cx="${ox}" cy="${oy}" r="6" style="fill:var(--ink)"/><circle cx="${ax}" cy="${ay}" r="13" style="fill:var(--c1);stroke:var(--bg)" stroke-width="3" opacity=".35"/><circle cx="${bx}" cy="${by}" r="13" style="fill:var(--c2);stroke:var(--bg)" stroke-width="3" opacity=".35"/>`;
+  svg.innerHTML=s;
+  const ang=Math.round(Math.acos(Math.max(-1,Math.min(1,(a[0]*b[0]+a[1]*b[1])/(la*lb))))*180/Math.PI);
+  let h,t;
+  if(ang==0){h='Ista orijentacija';t=`Sile se zbrajaju: F<sub>R</sub> = F<sub>1</sub> + F<sub>2</sub> = ${fm(la)} + ${fm(lb)} = ${fm(lr)} N.`}
+  else if(ang==180){h='Suprotna orijentacija';t=`Sile se oduzimaju: F<sub>R</sub> = ${fm(Math.max(la,lb))} − ${fm(Math.min(la,lb))} = ${fm(lr)} N, prema većoj sili.`}
+  else if(ang==90){h='Okomite sile';t=`Pitagorin poučak: F<sub>R</sub> = √(${fm(la)}² + ${fm(lb)}²) = ${fm(lr)} N.`}
+  else{h='Sile pod kutom';t=`Pravilo paralelograma: F<sub>R</sub> je dijagonala iz hvatišta. Uvijek je između ${fm(Math.abs(la-lb))} N i ${fm(la+lb)} N. ${ang<90?'Što je kut manji, rezultanta je veća.':'Što je kut veći, rezultanta je manja.'}`}
+  inf.innerHTML=`<h3>${h}</h3><div class="vals"><span>F<sub>1</sub></span><span>${fm(la)} N</span><span>F<sub>2</sub></span><span>${fm(lb)} N</span><span>kut između sila</span><span>${ang}°</span><span>F<sub>R</sub></span><span style="color:var(--cr)">${fm(lr)} N</span></div><p>${t}</p>`};
+ let drag=null;
+ const g=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());return[(p.x-ox)/U,(oy-p.y)/U]};
+ svg.addEventListener('pointerdown',e=>{const[x,y]=g(e);let best=null,bd=1.4;[1,2].forEach(k=>{const d=Math.hypot(x-v[k][0],y-v[k][1]);if(d<bd){bd=d;best=k}});if(best){drag=best;svg.setPointerCapture(e.pointerId)}});
+ svg.addEventListener('pointermove',e=>{if(!drag)return;let[x,y]=g(e);x=Math.max(-7,Math.min(7,Math.round(x)));y=Math.max(-5,Math.min(6,Math.round(y)));if(x||y){v[drag]=[x,y];draw()}});
+ svg.addEventListener('pointerup',()=>drag=null);
+ app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=pres[+b.dataset.p];v[1]=p[0].slice();v[2]=p[1].slice();draw()});
+ draw();
+}
+document.getElementById('tq').onclick=()=>{if(cleanup){cleanup();cleanup=null}home()};
+document.getElementById('tx').onclick=explore;
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&st.view=='q'){const go=document.getElementById('go');if(go&&!go.disabled&&!['SELECT','BUTTON'].includes(document.activeElement?.tagName)){e.preventDefault();go.click()}}});
+home();
+}
+</script>
+</body>
+</html>
